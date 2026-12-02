@@ -1,6 +1,6 @@
 # Warm Intro Discovery: find who can introduce you, and know where every suggestion came from
 
-> Part of Relationship Digest, a system I built and run in production for B2B creative agencies. See the [hub repo](https://github.com/leonardcwh2731/relationship-digest).
+> Part of Relationship Digest, a system I built and run in production for B2B creative agencies. See the [hub repo](https://github.com/leonardcwh2731/veraops).
 >
 > **Status: an experiment that did not work.** Finding who can introduce you (the Prospeo-powered playbooks below) was tested with clients and dropped. The Prospeo ex-colleague search ran with clients for one to two weeks before we switched it off, and we stopped the whole feature. What we learned is in [Results in production](#results-in-production).
 
