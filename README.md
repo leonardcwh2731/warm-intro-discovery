@@ -2,7 +2,7 @@
 
 > Part of Relationship Digest, a system I built and run in production for B2B creative agencies. See the [hub repo](https://github.com/leonardcwh2731/relationship-digest).
 >
-> **Status: an experiment that did not work.** Finding who can introduce you (the Prospeo-powered playbooks below) was tested with clients and dropped. What we learned is in [Results in production](#results-in-production). We moved the effort into the [contact selection agent](https://github.com/leonardcwh2731/contact-selection-agent).
+> **Status: an experiment that did not work.** Finding who can introduce you (the Prospeo-powered playbooks below) was tested with clients and dropped. We stopped the feature. What we learned is in [Results in production](#results-in-production).
 
 ## The problem
 
@@ -68,7 +68,7 @@ The playbooks worked technically: they found people who had worked with, recomme
 - **It takes a long time.** An introduction request can sit for weeks or months before anything happens, so the founder couldn't see whether the suggestion was worth it.
 - **The people we found were not always the people the contact really knows.** A shared employer or a comment on a post does not mean the contact would vouch for that person. The relationships that lead to an introduction are mostly invisible in public data.
 
-None of this could be fixed by better search, so we stopped. Instead, we put the effort into choosing better people to reconnect with directly: the [contact selection agent](https://github.com/leonardcwh2731/contact-selection-agent) ranks each client's own network so the founder reaches out to the right people first.
+None of this could be fixed by better search, so we stopped the feature altogether. Nothing replaced it.
 
 Tracking referrals that happen inside email threads (the last part of this repo) is still used in production: when a contact introduces the founder to someone, that person is added as a contact and the referral is counted.
 
