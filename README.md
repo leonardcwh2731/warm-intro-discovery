@@ -17,29 +17,42 @@ Cold outreach to a new account is weak. An introduction from someone the buyer a
 ## How it works
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
 flowchart LR
-    C[Contact + open slots] --> P{Playbook}
-    P -->|Ex-colleague| X["Prospeo<br/>/enrich-company +<br/>/search-person<br/>current employer,<br/>then past"]
-    P -->|Recommendation| R["RapidAPI LinkedIn<br/>recommendations<br/>given + received"]
-    P -->|Post engagement| E["RapidAPI LinkedIn<br/>commenters, 90 days<br/>/ 10 posts"]
-    X --> X2["Stage 1: Prospeo<br/>department filter<br/>Stage 2: no<br/>department, local<br/>title screen"]
-    X2 --> O["Rank: proven overlap<br/>first,<br/>longer overlap first"]
-    R --> K[Rank by tie strength]
+    C["Contact with<br/>empty slots"] --> P["Run one<br/>playbook"]
+    P -->|"Ex-colleague"| X["Find past<br/>coworkers<br/>(Prospeo)"]
+    P -->|"Recommen-<br/>dation"| R["Read their<br/>references<br/>(RapidAPI)"]
+    P -->|"Post<br/>engagement"| E["Find recent<br/>commenters<br/>(RapidAPI)"]
+    X --> O["Sort by<br/>proven<br/>overlap"]
+    R --> K["Strongest<br/>ties first"]
     E --> K
-    O --> J["Shared judge:<br/>cheap rejects,<br/>relationship, ICP"]
+    O --> J["Judge each<br/>person the<br/>same way"]
     K --> J
-    J --> S["Fill blank slots<br/>only<br/>pick.playbook =<br/>provenance"]
-    S --> DB[(SQLite)]
-    M[Email threads] --> F[Pre-filter] --> L["Claude Sonnet lists<br/>referrals"]
-    L --> V[Code proves each one<br/>against the mail]
+    J --> S["Fill empty<br/>slots, note<br/>the playbook"]
+    S --> DB[("Save picks,<br/>referrals")]
+    M["Threads that<br/>look like<br/>an intro"] --> L["List the<br/>referrals<br/>(Claude)"]
+    L --> V["Prove each<br/>one in the<br/>mail"]
     V --> DB
 ```
 
-1. **Choose where to look.** A playbook only decides the source. Ex-colleague resolves each employer to a company id with Prospeo `/enrich-company`, then asks `/search-person` for anyone who was ever there (`person_past_company` with `combine_with_current: "OR"`), current employer first, then past employers newest first. The contact's location is resolved with `/search-suggestions` and used only if the suggestion shares a place word with the query. Recommendation and Post engagement read the contact's network through a RapidAPI LinkedIn-data API.
-2. **Narrow, then screen.** Each ex-colleague pass runs twice: once with Prospeo's department filter, once without it, keeping only extra people whose `current_job_title` matches the pass stems. Entry and Intern seniorities are always excluded, and exclude words (e.g. "operations") apply to both stages.
-3. **Judge once.** Every candidate goes through `judging.judge()`: reject current colleagues, people with no company page, freelancers and anti-ICP companies; classify the relationship; score ICP fit.
-4. **Fill slots.** Picks go into blank slots in order. Filled slots and holes stay where the operator put them.
-5. **Prove referrals.** Claude Sonnet lists who the contact introduced; code keeps an item only if the quote, name and address are in the mail, and drops anyone looped in only to schedule.
+1. **Run one playbook.** A playbook only decides where to look. **Find past coworkers** looks up
+   each of the contact's employers in Prospeo, then asks for anyone who ever worked there:
+   current employer first, then past employers, newest first. The contact's city is used as a
+   filter only when Prospeo's suggestion clearly matches it. **Read their references** and
+   **Find recent commenters** read the contact's LinkedIn network through RapidAPI.
+2. **Sort by proven overlap.** Each past-coworker search runs twice: once with
+   Prospeo's department filter, once without it, keeping only the extra people whose job title
+   fits. Entry-level and intern roles are always left out, and excluded words (such as
+   "operations") apply both times. People whose dates prove they overlapped with the contact
+   come first. For the other two playbooks, the strongest ties come first.
+3. **Judge each person the same way.** One shared judge drops clear misfits (current
+   colleagues, people with no company page, freelancers, companies the client does not want),
+   names the connection, and scores fit to the client.
+4. **Fill empty slots, note the playbook.** Picks go into empty slots in order, each marked with
+   the playbook that found it. Filled slots and gaps stay where the operator put them.
+5. **Prove each referral in the mail.** Email threads that look like an introduction go to
+   Claude, which lists who the contact introduced. Code keeps a referral only if the quote, name
+   and address really appear in the mail, and drops anyone looped in only to schedule.
 
 More detail: [docs/architecture.md](docs/architecture.md).
 
