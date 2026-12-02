@@ -1,0 +1,4 @@
+title = "warm-intro-discovery gitleaks config"
+
+[extend]
+useDefault = true
