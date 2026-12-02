@@ -10,9 +10,9 @@ flowchart TD
     end
 
     subgraph Playbooks["playbooks.py: one run = one playbook"]
-        EX[Ex-colleague<br/>employer_order -> resolve company id<br/>-> search_pass per pass]
-        RC[Recommendation<br/>given + received]
-        PE[Post engagement<br/>own posts, last 90 days, newest 10]
+        EX[Ex-colleague: Prospeo<br/>employer_order -> /enrich-company<br/>-> /search-person per pass]
+        RC[Recommendation: RapidAPI LinkedIn<br/>given + received]
+        PE[Post engagement: RapidAPI LinkedIn<br/>own posts, last 90 days, newest 10]
     end
 
     subgraph Judge["judging.py: shared by all playbooks"]
@@ -30,7 +30,7 @@ flowchart TD
     CP --> CR & IC
     SL --> ST[(store.py SQLite<br/>intro_slots)]
 
-    TH --> WA[worth_asking<br/>cheap pre-filter] --> LLM[LLM: list referrals] --> VA[validate<br/>verbatim quote, sender, name, address,<br/>logistics screen, internal vs external]
+    TH --> WA[worth_asking<br/>cheap pre-filter] --> LLM[Claude Sonnet: list referrals] --> VA[validate<br/>verbatim quote, sender, name, address,<br/>logistics screen, internal vs external]
     VA --> LG[(store.py SQLite<br/>referral ledger)]
     LG --> CNT[referral_count: distinct referred people<br/>referred_by: credit goes to the referee]
 ```
@@ -68,7 +68,8 @@ flowchart TD
 
 `judge()` is the only place a candidate is kept or rejected. It returns the relationship
 (path, optional second path, overlap) and an ICP score. Example weights live at the top of
-`judging.py` and `sources.py`, marked as example values.
+`judging.py` and `sources.py`, marked as production values; the tier mapping in the offline
+ICP stand-in is illustrative.
 
 ### Slots
 
@@ -95,6 +96,21 @@ early-exit target, so refilling one slot stops after one good candidate.
 
 | Interface | Mock (default) | Real |
 |---|---|---|
-| `ProfileSource` | `MockProfileSource` reads `profiles.json`, `recommendations.json`, `posts.json` | implement the four methods against your profile API |
-| `PeopleSearch` | `MockPeopleSearch` reads `people_search.json` | implement `resolve_company` + `search` |
-| `LLM` | `MockLLM` reads `llm_responses.json` | `AnthropicLLM` when `ANTHROPIC_API_KEY` is set |
+| `ProfileSource` | `MockProfileSource` reads `profiles.json`, `recommendations.json`, `posts.json` | `adapters/rapidapi_linkedin.py` (`RAPIDAPI_KEY`, `RAPIDAPI_HOST`) |
+| `PeopleSearch` | `MockPeopleSearch` reads `people_search.json` | `adapters/prospeo.py` (`PROSPEO_API_KEY`) |
+| `LLM` | `MockLLM` reads `llm_responses.json` | `adapters/anthropic_claude.py` (Claude Sonnet, `ANTHROPIC_API_KEY`) |
+
+Mocks are the default. Real adapters take an injectable transport, so tests check request
+shapes and response parsing offline.
+
+### Prospeo request shapes
+
+- `/enrich-company`: body `{"data": {"company_linkedin_url": ...}}`; the record is under
+  `company`. A no-match costs nothing and the playbook moves to the next employer.
+- `/search-person`: `person_past_company.company_oids` and `company_headcount_range` are flat
+  arrays; seniority, department, job title (`match_mode: CONTAINS`), location and
+  `company_type.subtypes` are include/exclude objects. `combine_with_current` is the string
+  `"OR"`. Seniority cannot carry include and exclude together, so with no include list the
+  request sends `exclude: [Entry, Intern]`. Empty includes are omitted.
+- `/search-suggestions`: free; the returned location string is used only when it shares a
+  place word with the contact's city, state or country.

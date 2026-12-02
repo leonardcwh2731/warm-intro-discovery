@@ -19,10 +19,10 @@ Cold outreach to a new account is weak. An introduction from someone the buyer a
 ```mermaid
 flowchart LR
     C[Contact + open slots] --> P{Playbook}
-    P -->|Ex-colleague| X[People search on current<br/>then past employers]
-    P -->|Recommendation| R[Recommendations<br/>given and received]
-    P -->|Post engagement| E[Commenters on recent posts]
-    X --> X2[Stage 1: provider filters<br/>Stage 2: local title screen]
+    P -->|Ex-colleague| X[Prospeo /enrich-company + /search-person<br/>current employer, then past]
+    P -->|Recommendation| R[RapidAPI LinkedIn<br/>recommendations given + received]
+    P -->|Post engagement| E[RapidAPI LinkedIn<br/>commenters, 90 days / 10 posts]
+    X --> X2[Stage 1: Prospeo department filter<br/>Stage 2: no department, local title screen]
     X2 --> O[Rank: proven overlap first,<br/>longer overlap first]
     R --> K[Rank by tie strength]
     E --> K
@@ -30,16 +30,16 @@ flowchart LR
     K --> J
     J --> S[Fill blank slots only<br/>pick.playbook = provenance]
     S --> DB[(SQLite)]
-    M[Email threads] --> F[Pre-filter] --> L[LLM lists referrals]
+    M[Email threads] --> F[Pre-filter] --> L[Claude Sonnet lists referrals]
     L --> V[Code proves each one<br/>against the mail]
     V --> DB
 ```
 
-1. **Choose where to look.** A playbook only decides the source. Ex-colleague asks a people-search API for past employees of the contact's employers, current employer first, then past employers newest first. Recommendation and Post engagement read the contact's public network.
-2. **Narrow, then screen.** The ex-colleague search runs twice per pass: once with the provider's department filter, once without it, keeping only extra people whose title matches the pass. Exclude words (e.g. "operations") apply to both.
+1. **Choose where to look.** A playbook only decides the source. Ex-colleague resolves each employer to a company id with Prospeo `/enrich-company`, then asks `/search-person` for anyone who was ever there (`person_past_company` with `combine_with_current: "OR"`), current employer first, then past employers newest first. The contact's location is resolved with `/search-suggestions` and used only if the suggestion shares a place word with the query. Recommendation and Post engagement read the contact's network through a RapidAPI LinkedIn-data API.
+2. **Narrow, then screen.** Each ex-colleague pass runs twice: once with Prospeo's department filter, once without it, keeping only extra people whose `current_job_title` matches the pass stems. Entry and Intern seniorities are always excluded, and exclude words (e.g. "operations") apply to both stages.
 3. **Judge once.** Every candidate goes through `judging.judge()`: reject current colleagues, people with no company page, freelancers and anti-ICP companies; classify the relationship; score ICP fit.
 4. **Fill slots.** Picks go into blank slots in order. Filled slots and holes stay where the operator put them.
-5. **Prove referrals.** A model lists who the contact introduced; code keeps an item only if the quote, name and address are in the mail, and drops anyone looped in only to schedule.
+5. **Prove referrals.** Claude Sonnet lists who the contact introduced; code keeps an item only if the quote, name and address are in the mail, and drops anyone looped in only to schedule.
 
 More detail: [docs/architecture.md](docs/architecture.md).
 
@@ -66,6 +66,7 @@ Sample output (synthetic data, trimmed):
              Worked with Diane at Harbor & Pine Studios (2021). Now Head of Brand
              Partnerships at Northgate Grocers. Found via the Ex-colleague playbook.
   seen 3 candidate(s); rejected: same_company 1
+  location filter: Portland, Oregon, United States
   employers searched: Harbor & Pine Studios (current)
   passes run: Marketing and brand leaders; recovered by title screen: 1
   spend: 7 calls (company_lookup 1, profile 4, search 2)
@@ -94,7 +95,7 @@ Referrals counted: 2 distinct people
   Damon Garcia  <- referred by Melissa Avery on 2026-10-14 (external); Jamie Mcdonald on 2026-10-21 (external)
 ```
 
-Set `ANTHROPIC_API_KEY` (see `.env.example`) to use a real model adapter; without it the mock is used.
+The demo and tests use mock adapters that read fixture JSON. Real adapters live in `src/warm_intros/adapters/` (`prospeo.py`, `rapidapi_linkedin.py`, `anthropic_claude.py`) and read keys from the env names in `.env.example`; tests drive them through injected transports, never the network. Prospeo bills per match (no charge on a no-match or a repeated search); RapidAPI bills per call.
 
 ## Design decisions
 
@@ -110,4 +111,4 @@ Set `ANTHROPIC_API_KEY` (see `.env.example`) to use a real model adapter; withou
 
 ## Stack
 
-Python 3.9+, standard library (`sqlite3`, `dataclasses`), Protocol-based adapters with mock fixtures, optional Anthropic SDK, Faker for synthetic data, pytest, ruff.
+Python 3.9+ · Prospeo (people search) · RapidAPI LinkedIn data (profiles, recommendations, posts, comments) · Anthropic Claude Sonnet (referral extraction; ICP verdicts in production) · SQLite · Protocol-based adapters with mocks · Faker · pytest · ruff.
