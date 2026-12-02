@@ -1,6 +1,8 @@
 # Warm Intro Discovery: find who can introduce you, and know where every suggestion came from
 
 > Part of Relationship Digest, a system I built and run in production for B2B creative agencies. See the [hub repo](https://github.com/leonardcwh2731/relationship-digest).
+>
+> **Status: an experiment that did not work.** Finding who can introduce you (the Prospeo-powered playbooks below) was tested with clients and dropped. What we learned is in [Results in production](#results-in-production). We moved the effort into the [contact selection agent](https://github.com/leonardcwh2731/contact-selection-agent).
 
 ## The problem
 
@@ -58,7 +60,17 @@ More detail: [docs/architecture.md](docs/architecture.md).
 
 ## Results in production
 
-These playbooks replaced a manual search the operator did per contact before each digest. The split into separate playbooks means every suggested introduction now shows which process found it, and referrals made inside threads are now added as contacts and counted for the person who was referred. No production figures are published for this module.
+**This was one of two experiments that did not work** (the other is the [relationship cleaning game](https://github.com/leonardcwh2731/relationship-cleaning-game)).
+
+The playbooks worked technically: they found people who had worked with, recommended, or engaged with a contact, and showed where each suggestion came from. The problem was how agencies actually win referrals:
+
+- **Agencies don't ask for introductions this way.** Asking a contact to introduce you to someone at another company is a big favour, and our suggestions gave the founder a name, not a natural reason to ask.
+- **It takes a long time.** An introduction request can sit for weeks or months before anything happens, so the founder couldn't see whether the suggestion was worth it.
+- **The people we found were not always the people the contact really knows.** A shared employer or a comment on a post does not mean the contact would vouch for that person. The relationships that lead to an introduction are mostly invisible in public data.
+
+None of this could be fixed by better search, so we stopped. Instead, we put the effort into choosing better people to reconnect with directly: the [contact selection agent](https://github.com/leonardcwh2731/contact-selection-agent) ranks each client's own network so the founder reaches out to the right people first.
+
+Tracking referrals that happen inside email threads (the last part of this repo) is still used in production: when a contact introduces the founder to someone, that person is added as a contact and the referral is counted.
 
 ## Run it in 2 minutes
 
