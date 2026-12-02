@@ -19,7 +19,7 @@ Cold outreach to a new account is weak. An introduction from someone the buyer a
 ## How it works
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}}}%%
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
     C["Contact with<br/>empty slots"] --> P["Run one<br/>playbook"]
     P -->|"Ex-colleague"| X["Find past<br/>coworkers<br/>(Prospeo)"]
