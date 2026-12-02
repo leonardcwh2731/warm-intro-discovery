@@ -2,7 +2,8 @@
 
 A targeting config is an ordered list of search passes. Each pass costs a search, so
 the ORDER is the priority: the runner stops as soon as the open slots are filled.
-Real configs are private; `examples/targeting/` holds two fictional ones.
+Real client configs are private; `examples/targeting/` holds two fictional archetypes.
+Values use Prospeo's own enumerations (seniorities, company subtypes, headcount buckets).
 """
 
 from __future__ import annotations
@@ -22,8 +23,7 @@ class SearchPass:
     departments: List[str] = field(default_factory=list)
     title_stems: List[str] = field(default_factory=list)
     exclude_title_words: List[str] = field(default_factory=list)
-    headcount_min: int = 0
-    headcount_max: int = 0
+    headcount_ranges: List[str] = field(default_factory=list)
 
 
 @dataclass

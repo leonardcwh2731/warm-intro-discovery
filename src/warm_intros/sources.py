@@ -12,15 +12,15 @@ from typing import Dict, Iterable, List
 from .models import Candidate
 from .providers import ProfileSource
 
-# example values: tie strength per source, highest first
+# production values: tie strength per source, highest first
 SOURCE_RANK = {
     "recommendation_received": 100,
     "recommendation_given": 90,
     "post_engagement": 60,
 }
-CORROBORATION_BONUS = 15  # example value: found by two independent sources
+CORROBORATION_BONUS = 15  # production value: found by two independent sources
 
-# example values: how far back the post-engagement playbook looks
+# production values: how far back the post-engagement playbook looks
 RECENT_POST_DAYS = 90
 MAX_POSTS = 10
 

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, Iterable, List, Set
 
-MAX_SLOTS = 2  # example value: slots per contact
+MAX_SLOTS = 2  # production value: slots per contact
 
 Slot = Dict[str, Any]
 

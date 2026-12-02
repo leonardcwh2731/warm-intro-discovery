@@ -9,8 +9,8 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from typing import Any, Dict, List, Optional
 
-# Employment types that are not a seat inside an account. A freelancer passing through
-# cannot open the door a target-account suggestion promises.
+# Production rule. Employment types that are not a seat inside an account. A freelancer
+# passing through cannot open the door a target-account suggestion promises.
 NOT_A_SEAT = frozenset({"freelance", "contract", "self-employed", "internship", "apprenticeship"})
 
 
@@ -44,6 +44,9 @@ class Profile:
     headline: str = ""
     industry: str = ""
     company_type: str = ""
+    city: str = ""
+    state: str = ""
+    country: str = ""
     positions: List[Position] = field(default_factory=list)
 
     @property
@@ -62,6 +65,9 @@ class Profile:
             headline=d.get("headline", ""),
             industry=d.get("industry", ""),
             company_type=d.get("company_type", ""),
+            city=d.get("city", ""),
+            state=d.get("state", ""),
+            country=d.get("country", ""),
             positions=[Position.from_dict(p) for p in d.get("positions", [])],
         )
 

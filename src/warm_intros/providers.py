@@ -2,12 +2,13 @@
 
 Two interfaces cover every lookup the playbooks need:
 
-* `ProfileSource`: a professional-network profile API (profiles, recommendations,
-  recent posts and their commenters).
-* `PeopleSearch`: a generic people-search database that can filter by past employer,
-  seniority, department and title, and returns each person's dated job history.
+* `ProfileSource`: profiles, recommendations, recent posts and their commenters.
+  Real adapter: `adapters/rapidapi_linkedin.py` (RapidAPI LinkedIn data).
+* `PeopleSearch`: a people-search database that filters by past employer, seniority,
+  department and title, and returns each person's dated job history.
+  Real adapter: `adapters/prospeo.py` (Prospeo).
 
-No real vendor is wired in. A real adapter only has to implement these methods.
+The mocks below read fixture JSON and are the default everywhere.
 """
 
 from __future__ import annotations
@@ -16,12 +17,40 @@ import json
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Protocol
+from typing import Any, Callable, Dict, Iterable, List, Optional, Protocol
 
 from .models import Profile
 
-# Seniority levels the search never returns, whatever a targeting config asks for.
-EXCLUDED_SENIORITIES = frozenset({"entry", "intern"})
+# Production rule: seniority levels never searched, whatever a targeting config asks for.
+EXCLUDED_SENIORITIES = frozenset({"Entry", "Intern"})
+
+_METRO_NOISE = ("greater", "metropolitan area", "metro area", "metropolitan", "metro",
+                "area", "region")
+
+
+def place_tokens(text: str) -> set:
+    """Meaningful place words: 'Greater Portland Area' -> {'portland'}."""
+    t = (text or "").lower()
+    for noise in _METRO_NOISE:
+        t = t.replace(noise, " ")
+    return {w for w in "".join(c if c.isalnum() else " " for c in t).split() if len(w) >= 3}
+
+
+def accept_location(places: Iterable[str], suggest: Callable[[str], List[str]]) -> str:
+    """Resolve a contact's location to one exact filter string, or '' (no filter).
+
+    Tries city, then state, then country. A suggestion is accepted only when it shares a
+    place word with the query: suggestion search is fuzzy and returns a wrong place rather
+    than nothing, and a wrongly filtered search looks exactly like "no ex-colleagues".
+    """
+    for place in places:
+        want = place_tokens(place)
+        if not want:
+            continue
+        for hit in suggest(place):
+            if want & place_tokens(hit):
+                return hit
+    return ""
 
 
 class CallMeter:
@@ -54,8 +83,9 @@ class PersonHit:
     current_title: str = ""
     current_company: str = ""
     company_type: str = ""
-    headcount: int = 0
+    headcount_range: str = ""
     seniority: str = ""
+    location: str = ""
     departments: List[str] = field(default_factory=list)
     job_history: List[Dict[str, Any]] = field(default_factory=list)
 
@@ -74,8 +104,8 @@ class SearchFilters:
     title_stems: List[str] = field(default_factory=list)
     include_company_types: List[str] = field(default_factory=list)
     exclude_company_types: List[str] = field(default_factory=list)
-    headcount_min: int = 0
-    headcount_max: int = 0
+    headcount_ranges: List[str] = field(default_factory=list)
+    location: str = ""
 
 
 class ProfileSource(Protocol):
@@ -96,6 +126,8 @@ class PeopleSearch(Protocol):
     def resolve_company(self, company_page: str) -> Optional[Dict[str, str]]: ...
 
     def search(self, filters: SearchFilters) -> List[PersonHit]: ...
+
+    def resolve_location(self, city: str, state: str = "", country: str = "") -> str: ...
 
 
 def _load(path: Path) -> Any:
@@ -144,6 +176,7 @@ class MockPeopleSearch:
         raw = _load(data_dir / "people_search.json")
         self._companies: Dict[str, Dict[str, str]] = raw["companies"]
         self._people = [PersonHit.from_dict(p) for p in raw["people"]]
+        self._suggestions: Dict[str, List[str]] = raw.get("location_suggestions", {})
 
     def resolve_company(self, company_page: str) -> Optional[Dict[str, str]]:
         self.meter.add("company_lookup")
@@ -153,11 +186,14 @@ class MockPeopleSearch:
         self.meter.add("search")
         return [p for p in self._people if _matches(p, filters)]
 
+    def resolve_location(self, city: str, state: str = "", country: str = "") -> str:
+        return accept_location((city, state, country), lambda q: self._suggestions.get(q, []))
+
 
 def _matches(p: PersonHit, f: SearchFilters) -> bool:
     if not any(j.get("company_id") == f.past_company_id for j in p.job_history):
         return False
-    if p.seniority.lower() in EXCLUDED_SENIORITIES:
+    if p.seniority in EXCLUDED_SENIORITIES:
         return False
     if f.seniorities and p.seniority not in f.seniorities:
         return False
@@ -170,8 +206,8 @@ def _matches(p: PersonHit, f: SearchFilters) -> bool:
         return False
     if p.company_type in f.exclude_company_types:
         return False
-    if f.headcount_min and p.headcount < f.headcount_min:
+    if f.headcount_ranges and p.headcount_range not in f.headcount_ranges:
         return False
-    if f.headcount_max and p.headcount > f.headcount_max:
+    if f.location and p.location != f.location:
         return False
     return True

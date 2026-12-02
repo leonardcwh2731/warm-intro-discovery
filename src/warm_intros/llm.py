@@ -1,4 +1,4 @@
-"""LLM adapters. The mock is the default; the Anthropic adapter is optional.
+"""LLM interface and mock. The real adapter is `adapters/anthropic_claude.py` (Claude Sonnet).
 
 Referral discovery asks a model to read a thread and list who was referred. The model's
 answer is never trusted as-is: `referrals.validate()` checks every name, address and
@@ -11,7 +11,7 @@ import json
 import os
 import re
 from pathlib import Path
-from typing import Any, Dict, Optional, Protocol
+from typing import Any, Dict, Protocol
 
 
 class LLM(Protocol):
@@ -39,29 +39,12 @@ class MockLLM:
         return json.dumps(self._responses.get(context_id, {"referrals": []}))
 
 
-class AnthropicLLM:
-    """Real adapter. Reads ANTHROPIC_API_KEY (and optional ANTHROPIC_MODEL) from the env."""
-
-    def __init__(self, model: Optional[str] = None) -> None:
-        import anthropic  # optional dependency
-
-        self._client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
-        self._model = model or os.environ.get("ANTHROPIC_MODEL") or "claude-sonnet-4-5"
-
-    def complete(self, system: str, user: str, context_id: str = "") -> str:
-        msg = self._client.messages.create(
-            model=self._model,
-            max_tokens=1500,
-            system=system,
-            messages=[{"role": "user", "content": user}],
-        )
-        return "".join(getattr(b, "text", "") for b in msg.content)
-
-
 def default_llm(mock_path: Path) -> LLM:
     """The Anthropic adapter when a key is set, else the mock."""
     if os.environ.get("ANTHROPIC_API_KEY"):
         try:
+            from .adapters.anthropic_claude import AnthropicLLM
+
             return AnthropicLLM()
         except ImportError:
             pass

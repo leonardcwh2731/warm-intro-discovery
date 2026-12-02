@@ -36,8 +36,8 @@ PLAYBOOK_LABELS = {
     COMBINED: "Combined network",
 }
 
-PROFILE_BATCH_SIZE = 10  # example value: profile this many, then check for an early exit
-MAX_EMPLOYERS_TRIED = 4  # example value
+PROFILE_BATCH_SIZE = 10  # production value: profile this many, then check for an early exit
+MAX_EMPLOYERS_TRIED = 4  # production value
 _INTERN_WORDS = ("intern", "trainee", "apprentice")
 
 
@@ -66,6 +66,7 @@ class RunReport:
     employer_used: List[str] = field(default_factory=list)
     passes_run: List[str] = field(default_factory=list)
     title_screened: int = 0
+    location: str = ""
     calls: str = ""
     note: str = ""
 
@@ -191,7 +192,7 @@ def rank_by_overlap(
 
 
 def search_pass(
-    ctx: Context, company_id: str, sp: Any, rep: RunReport
+    ctx: Context, company_id: str, sp: Any, rep: RunReport, location: str = ""
 ) -> List[PersonHit]:
     """Two-stage search for one pass.
 
@@ -210,8 +211,8 @@ def search_pass(
             title_stems=sp.title_stems,
             include_company_types=tgt.include_company_types,
             exclude_company_types=tgt.exclude_company_types,
-            headcount_min=sp.headcount_min,
-            headcount_max=sp.headcount_max,
+            headcount_ranges=sp.headcount_ranges,
+            location=location,
         ))
 
     def ok(h: PersonHit) -> bool:
@@ -239,6 +240,8 @@ def ex_colleague_playbook(
         return []
     picks: List[Pick] = []
     seen = set(taken)
+    location = ctx.people.resolve_location(contact.city, contact.state, contact.country)
+    rep.location = location or "(no filter)"
     for pos in employer_order(contact)[:MAX_EMPLOYERS_TRIED]:
         if len(picks) >= want:
             break
@@ -250,7 +253,7 @@ def ex_colleague_playbook(
             if len(picks) >= want:
                 break
             rep.passes_run.append(sp.name)
-            hits = rank_by_overlap(search_pass(ctx, company["company_id"], sp, rep), pos,
+            hits = rank_by_overlap(search_pass(ctx, company["company_id"], sp, rep, location), pos,
                                    company["company_id"], ctx.today)
             rep.candidates_seen += len(hits)
             for hit in hits:

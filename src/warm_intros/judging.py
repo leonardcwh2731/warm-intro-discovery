@@ -15,11 +15,10 @@ from typing import List, Optional, Tuple
 from .models import NOT_A_SEAT, ClientProfile, Position, Profile
 from .overlap import Overlap, intersect, parse_ym, window
 
-# example values: tie and fit bonuses used to order candidates
+# production values: tie bonuses, ICP tier bonuses and the ICP miss penalty
 TIE_BONUS_PROVEN = 60
 TIE_BONUS_SAME_EMPLOYER = 30
-ICP_FIT_BONUS = 100
-ICP_PARTIAL_BONUS = 40
+ICP_TIER_BONUS = {1: 120, 2: 70, 3: 40}
 ICP_MISS_PENALTY = -25
 
 # How each discovery source maps to an intro path when no employment tie exists.
@@ -144,14 +143,22 @@ def classify_relationship(
 
 
 def score_icp(cand: Profile, client: ClientProfile) -> IcpScore:
-    """Score fit with the client's ICP. A miss ranks down; it never removes the candidate."""
+    """Score fit with the client's ICP. A miss ranks down; it never removes the candidate.
+
+    Production asks a per-client ICP verdict (Claude Sonnet plus deterministic rules) for an
+    ICP tier 1-3; the bonuses per tier are the production values. This stand-in maps
+    industry + role to tiers so the demo runs offline: both -> 1, role only -> 2,
+    industry only -> 3 (an illustrative mapping, not the production rule).
+    """
     title = (cand.current.title if cand.current else cand.headline).lower()
     industry_hit = cand.industry in client.target_industries
     title_hit = any(w.lower() in title for w in client.target_title_words)
     if industry_hit and title_hit:
-        return IcpScore(ICP_FIT_BONUS, True, "target industry and role")
-    if industry_hit or title_hit:
-        return IcpScore(ICP_PARTIAL_BONUS, False, "target industry" if industry_hit else "role")
+        return IcpScore(ICP_TIER_BONUS[1], True, "ICP tier 1: target industry and role")
+    if title_hit:
+        return IcpScore(ICP_TIER_BONUS[2], True, "ICP tier 2: target role")
+    if industry_hit:
+        return IcpScore(ICP_TIER_BONUS[3], True, "ICP tier 3: target industry")
     return IcpScore(ICP_MISS_PENALTY, False, "outside the ICP")
 
 
