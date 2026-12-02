@@ -1,0 +1,26 @@
+{
+  "_note": "Fictional example targeting. An events producer that sells to agencies, so nothing is excluded by company type. Example values only.",
+  "client": "Lumen Events",
+  "include_company_types": ["Agency", "Studio"],
+  "exclude_company_types": [],
+  "passes": [
+    {
+      "name": "Account and client-service leads",
+      "seniorities": ["vp", "director", "head"],
+      "departments": ["Client Services", "Sales"],
+      "title_stems": ["account", "client", "partnerships"],
+      "exclude_title_words": ["assistant"],
+      "headcount_min": 0,
+      "headcount_max": 0
+    },
+    {
+      "name": "Producers at small shops",
+      "seniorities": ["director", "manager", "founder"],
+      "departments": ["Production"],
+      "title_stems": ["producer", "production"],
+      "exclude_title_words": ["intern"],
+      "headcount_min": 1,
+      "headcount_max": 50
+    }
+  ]
+}

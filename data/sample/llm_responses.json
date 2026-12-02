@@ -1,0 +1,59 @@
+{
+  "t1": {
+    "referrals": [
+      {
+        "name": "Lauren Castaneda",
+        "email": "lauren.castaneda@harborpine.example.com",
+        "job_title": "",
+        "company": "",
+        "message_index": 1,
+        "role": "opportunity",
+        "evidence": "Looping in my colleague Lauren Castaneda, who runs brand partnerships and owns the budget for our spring launch."
+      },
+      {
+        "name": "Donald Gray",
+        "email": "donald.gray@harborpine.example.com",
+        "job_title": "Executive Assistant",
+        "company": "Harbor & Pine Studios",
+        "message_index": 1,
+        "role": "opportunity",
+        "evidence": "I've also copied Donald Gray, my executive assistant, who can find some time for the three of us next week."
+      },
+      {
+        "name": "Morgan Vale",
+        "email": "morgan.vale@harborpine.example.com",
+        "job_title": "Head of Video",
+        "company": "Harbor & Pine Studios",
+        "message_index": 1,
+        "role": "opportunity",
+        "evidence": "Morgan also controls our video budget for next year."
+      }
+    ]
+  },
+  "t2": {
+    "referrals": [
+      {
+        "name": "Damon Garcia",
+        "email": "damon.garcia@orchardlane.example.com",
+        "job_title": "VP Marketing",
+        "company": "Orchard Lane Foods",
+        "message_index": 0,
+        "role": "opportunity",
+        "evidence": "You should talk to Damon Garcia at Orchard Lane Foods"
+      }
+    ]
+  },
+  "t3": {
+    "referrals": [
+      {
+        "name": "Damon Garcia",
+        "email": "damon.garcia@orchardlane.example.com",
+        "job_title": "",
+        "company": "Orchard Lane Foods",
+        "message_index": 0,
+        "role": "opportunity",
+        "evidence": "Have you met Damon Garcia at Orchard Lane Foods?"
+      }
+    ]
+  }
+}

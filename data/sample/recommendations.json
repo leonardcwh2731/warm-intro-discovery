@@ -1,0 +1,28 @@
+{
+  "https://network.example.com/in/diane-grant-db03": {
+    "received": [
+      {
+        "profile_url": "https://network.example.com/in/christopher-hardin-d6be",
+        "name": "Christopher Hardin",
+        "headline": "Brand Director"
+      },
+      {
+        "profile_url": "https://network.example.com/in/alisha-bradford-b75e",
+        "name": "Alisha Bradford",
+        "headline": "Freelance Brand Consultant"
+      }
+    ],
+    "given": [
+      {
+        "profile_url": "https://network.example.com/in/patrick-cooper-b523",
+        "name": "Patrick Cooper",
+        "headline": "Head of Post-Production"
+      },
+      {
+        "profile_url": "https://network.example.com/in/melanie-hampton-b3f5",
+        "name": "Melanie Hampton",
+        "headline": "Marketing Manager"
+      }
+    ]
+  }
+}

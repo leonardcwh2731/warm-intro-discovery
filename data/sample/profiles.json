@@ -1,0 +1,452 @@
+[
+  {
+    "profile_url": "https://network.example.com/in/diane-grant-db03",
+    "name": "Diane Grant",
+    "headline": "Senior Producer",
+    "industry": "Media Production",
+    "company_type": "Studio",
+    "positions": [
+      {
+        "company": "Harbor & Pine Studios",
+        "company_id": "co_1001",
+        "company_page": "https://network.example.com/company/harbor-pine-studios",
+        "title": "Senior Producer",
+        "start": "2021-03",
+        "end": "",
+        "employment_type": "Full-time"
+      },
+      {
+        "company": "Harbor & Pine Studios",
+        "company_id": "co_1001",
+        "company_page": "https://network.example.com/company/harbor-pine-studios",
+        "title": "Advisory Board Member",
+        "start": "2022-06",
+        "end": "",
+        "employment_type": "Full-time"
+      },
+      {
+        "company": "Copperline Media",
+        "company_id": "co_1002",
+        "company_page": "https://network.example.com/company/copperline-media",
+        "title": "Producer",
+        "start": "2016-01",
+        "end": "2021-02",
+        "employment_type": "Full-time"
+      },
+      {
+        "company": "Saltmarsh Creative",
+        "company_id": "co_1003",
+        "company_page": "https://network.example.com/company/saltmarsh-creative",
+        "title": "Production Intern",
+        "start": "2014-06",
+        "end": "2014-09",
+        "employment_type": "Internship"
+      },
+      {
+        "company": "Blue Fern Agency",
+        "company_id": "",
+        "company_page": "",
+        "title": "Coordinator",
+        "start": "2014-10",
+        "end": "2015-12",
+        "employment_type": "Full-time"
+      }
+    ]
+  },
+  {
+    "profile_url": "https://network.example.com/in/christopher-hardin-d6be",
+    "name": "Christopher Hardin",
+    "headline": "Brand Director",
+    "industry": "Food & Beverage",
+    "company_type": "Brand",
+    "positions": [
+      {
+        "company": "Orchard Lane Foods",
+        "company_id": "co_2001",
+        "company_page": "https://network.example.com/company/orchard-lane-foods",
+        "title": "Brand Director",
+        "start": "2020-01",
+        "end": "",
+        "employment_type": "Full-time"
+      },
+      {
+        "company": "Copperline Media",
+        "company_id": "co_1002",
+        "company_page": "https://network.example.com/company/copperline-media",
+        "title": "Account Lead",
+        "start": "2015-06",
+        "end": "2019-12",
+        "employment_type": "Full-time"
+      }
+    ]
+  },
+  {
+    "profile_url": "https://network.example.com/in/patrick-cooper-b523",
+    "name": "Patrick Cooper",
+    "headline": "Head of Post-Production",
+    "industry": "Media Production",
+    "company_type": "Studio",
+    "positions": [
+      {
+        "company": "Harbor & Pine Studios",
+        "company_id": "co_1001",
+        "company_page": "https://network.example.com/company/harbor-pine-studios",
+        "title": "Head of Post-Production",
+        "start": "2019-05",
+        "end": "",
+        "employment_type": "Full-time"
+      }
+    ]
+  },
+  {
+    "profile_url": "https://network.example.com/in/alisha-bradford-b75e",
+    "name": "Alisha Bradford",
+    "headline": "Freelance Brand Consultant",
+    "industry": "Retail",
+    "company_type": "Brand",
+    "positions": [
+      {
+        "company": "Kestrel Outdoor",
+        "company_id": "co_2002",
+        "company_page": "https://network.example.com/company/kestrel-outdoor",
+        "title": "Freelance Brand Consultant",
+        "start": "2023-01",
+        "end": "",
+        "employment_type": "Freelance"
+      }
+    ]
+  },
+  {
+    "profile_url": "https://network.example.com/in/melanie-hampton-b3f5",
+    "name": "Melanie Hampton",
+    "headline": "Marketing Manager",
+    "industry": "Retail",
+    "company_type": "Brand",
+    "positions": [
+      {
+        "company": "Kestrel Outdoor",
+        "company_id": "co_2002",
+        "company_page": "https://network.example.com/company/kestrel-outdoor",
+        "title": "Marketing Manager",
+        "start": "2018-02",
+        "end": "",
+        "employment_type": "Full-time"
+      },
+      {
+        "company": "Copperline Media",
+        "company_id": "co_1002",
+        "company_page": "https://network.example.com/company/copperline-media",
+        "title": "Junior Editor",
+        "start": "2010-05",
+        "end": "2014-11",
+        "employment_type": "Full-time"
+      }
+    ]
+  },
+  {
+    "profile_url": "https://network.example.com/in/william-doyle-839f",
+    "name": "William Doyle",
+    "headline": "Creative Director",
+    "industry": "Advertising",
+    "company_type": "Agency",
+    "positions": [
+      {
+        "company": "Lattice Agency",
+        "company_id": "co_2003",
+        "company_page": "https://network.example.com/company/lattice-agency",
+        "title": "Creative Director",
+        "start": "2019-09",
+        "end": "",
+        "employment_type": "Full-time"
+      }
+    ]
+  },
+  {
+    "profile_url": "https://network.example.com/in/connie-willis-065c",
+    "name": "Connie Willis",
+    "headline": "Head of Content",
+    "industry": "Retail",
+    "company_type": "Brand",
+    "positions": [
+      {
+        "company": "Meadowbrook Retail",
+        "company_id": "co_2004",
+        "company_page": "https://network.example.com/company/meadowbrook-retail",
+        "title": "Head of Content",
+        "start": "2022-04",
+        "end": "",
+        "employment_type": "Full-time"
+      }
+    ]
+  },
+  {
+    "profile_url": "https://network.example.com/in/bradley-george-c196",
+    "name": "Bradley George",
+    "headline": "Operations Analyst",
+    "industry": "Logistics",
+    "company_type": "Brand",
+    "positions": [
+      {
+        "company": "Ridgeview Logistics",
+        "company_id": "co_2005",
+        "company_page": "https://network.example.com/company/ridgeview-logistics",
+        "title": "Operations Analyst",
+        "start": "2021-08",
+        "end": "",
+        "employment_type": "Full-time"
+      }
+    ]
+  },
+  {
+    "profile_url": "https://network.example.com/in/elizabeth-edwards-0ff2",
+    "name": "Elizabeth Edwards",
+    "headline": "Founder",
+    "industry": "",
+    "company_type": "",
+    "positions": [
+      {
+        "company": "Stealth Startup",
+        "company_id": "",
+        "company_page": "",
+        "title": "Founder",
+        "start": "2025-01",
+        "end": "",
+        "employment_type": "Full-time"
+      }
+    ]
+  },
+  {
+    "profile_url": "https://network.example.com/in/laura-thompson-f8b1",
+    "name": "Laura Thompson",
+    "headline": "Brand Manager",
+    "industry": "Retail",
+    "company_type": "Brand",
+    "positions": [
+      {
+        "company": "Meadowbrook Retail",
+        "company_id": "co_2004",
+        "company_page": "https://network.example.com/company/meadowbrook-retail",
+        "title": "Brand Manager",
+        "start": "2020-01",
+        "end": "",
+        "employment_type": "Full-time"
+      }
+    ]
+  },
+  {
+    "profile_url": "https://network.example.com/in/christina-shaffer-72d1",
+    "name": "Christina Shaffer",
+    "headline": "Marketing Director",
+    "industry": "Food & Beverage",
+    "company_type": "Brand",
+    "positions": [
+      {
+        "company": "Summit Beverage Co",
+        "company_id": "co_2006",
+        "company_page": "https://network.example.com/company/summit-beverage-co",
+        "title": "Marketing Director",
+        "start": "2017-01",
+        "end": "",
+        "employment_type": "Full-time"
+      }
+    ]
+  },
+  {
+    "profile_url": "https://network.example.com/in/diana-stewart-9370",
+    "name": "Diana Stewart",
+    "headline": "Brand Lead",
+    "industry": "Retail",
+    "company_type": "Brand",
+    "positions": [
+      {
+        "company": "Pinecrest Home",
+        "company_id": "co_2007",
+        "company_page": "https://network.example.com/company/pinecrest-home",
+        "title": "Brand Lead",
+        "start": "2019-01",
+        "end": "",
+        "employment_type": "Full-time"
+      }
+    ]
+  },
+  {
+    "profile_url": "https://network.example.com/in/ronald-villarreal-ca65",
+    "name": "Ronald Villarreal",
+    "headline": "VP Brand Marketing",
+    "industry": "Food & Beverage",
+    "company_type": "Brand",
+    "positions": [
+      {
+        "company": "Summit Beverage Co",
+        "company_id": "co_2006",
+        "company_page": "https://network.example.com/company/summit-beverage-co",
+        "title": "VP Brand Marketing",
+        "start": "2023-09",
+        "end": "",
+        "employment_type": "Full-time"
+      },
+      {
+        "company": "Harbor & Pine Studios",
+        "company_id": "co_1001",
+        "company_page": "https://network.example.com/company/harbor-pine-studios",
+        "title": "Marketing Lead",
+        "start": "2019-01",
+        "end": "2023-08",
+        "employment_type": "Full-time"
+      }
+    ]
+  },
+  {
+    "profile_url": "https://network.example.com/in/marissa-mckee-0119",
+    "name": "Marissa Mckee",
+    "headline": "VP, Content Operations",
+    "industry": "Food & Beverage",
+    "company_type": "Brand",
+    "positions": [
+      {
+        "company": "Summit Beverage Co",
+        "company_id": "co_2006",
+        "company_page": "https://network.example.com/company/summit-beverage-co",
+        "title": "VP, Content Operations",
+        "start": "2022-01",
+        "end": "",
+        "employment_type": "Full-time"
+      },
+      {
+        "company": "Harbor & Pine Studios",
+        "company_id": "co_1001",
+        "company_page": "https://network.example.com/company/harbor-pine-studios",
+        "title": "Content Manager",
+        "start": "2020-02",
+        "end": "2021-12",
+        "employment_type": "Full-time"
+      }
+    ]
+  },
+  {
+    "profile_url": "https://network.example.com/in/andrea-jimenez-9d76",
+    "name": "Andrea Jimenez",
+    "headline": "Head of Marketing",
+    "industry": "Media Production",
+    "company_type": "Studio",
+    "positions": [
+      {
+        "company": "Harbor & Pine Studios",
+        "company_id": "co_1001",
+        "company_page": "https://network.example.com/company/harbor-pine-studios",
+        "title": "Head of Marketing",
+        "start": "2024-05",
+        "end": "",
+        "employment_type": "Full-time"
+      }
+    ]
+  },
+  {
+    "profile_url": "https://network.example.com/in/julie-davis-cc80",
+    "name": "Julie Davis",
+    "headline": "Head of Brand Partnerships",
+    "industry": "Retail",
+    "company_type": "Brand",
+    "positions": [
+      {
+        "company": "Northgate Grocers",
+        "company_id": "co_2008",
+        "company_page": "https://network.example.com/company/northgate-grocers",
+        "title": "Head of Brand Partnerships",
+        "start": "2022",
+        "end": "",
+        "employment_type": "Full-time"
+      },
+      {
+        "company": "Harbor & Pine Studios",
+        "company_id": "co_1001",
+        "company_page": "https://network.example.com/company/harbor-pine-studios",
+        "title": "Partnerships Manager",
+        "start": "2018",
+        "end": "2021",
+        "employment_type": "Full-time"
+      }
+    ]
+  },
+  {
+    "profile_url": "https://network.example.com/in/jeremy-hernandez-ab70",
+    "name": "Jeremy Hernandez",
+    "headline": "Director of Marketing",
+    "industry": "Retail",
+    "company_type": "Brand",
+    "positions": [
+      {
+        "company": "Pinecrest Home",
+        "company_id": "co_2007",
+        "company_page": "https://network.example.com/company/pinecrest-home",
+        "title": "Director of Marketing",
+        "start": "2019-03",
+        "end": "",
+        "employment_type": "Full-time"
+      },
+      {
+        "company": "Harbor & Pine Studios",
+        "company_id": "co_1001",
+        "company_page": "https://network.example.com/company/harbor-pine-studios",
+        "title": "Marketing Coordinator",
+        "start": "2015-01",
+        "end": "2018-12",
+        "employment_type": "Full-time"
+      }
+    ]
+  },
+  {
+    "profile_url": "https://network.example.com/in/maria-williams-355a",
+    "name": "Maria Williams",
+    "headline": "Marketing Intern",
+    "industry": "Retail",
+    "company_type": "Brand",
+    "positions": [
+      {
+        "company": "Meadowbrook Retail",
+        "company_id": "co_2004",
+        "company_page": "https://network.example.com/company/meadowbrook-retail",
+        "title": "Marketing Intern",
+        "start": "2026-06",
+        "end": "",
+        "employment_type": "Internship"
+      },
+      {
+        "company": "Harbor & Pine Studios",
+        "company_id": "co_1001",
+        "company_page": "https://network.example.com/company/harbor-pine-studios",
+        "title": "Intern",
+        "start": "2025-06",
+        "end": "2025-08",
+        "employment_type": "Internship"
+      }
+    ]
+  },
+  {
+    "profile_url": "https://network.example.com/in/jennifer-young-d0a2",
+    "name": "Jennifer Young",
+    "headline": "Brand Director",
+    "industry": "Food & Beverage",
+    "company_type": "Brand",
+    "positions": [
+      {
+        "company": "Willowmere Snacks",
+        "company_id": "co_2009",
+        "company_page": "https://network.example.com/company/willowmere-snacks",
+        "title": "Brand Director",
+        "start": "2020-01",
+        "end": "",
+        "employment_type": "Full-time"
+      },
+      {
+        "company": "Copperline Media",
+        "company_id": "co_1002",
+        "company_page": "https://network.example.com/company/copperline-media",
+        "title": "Producer",
+        "start": "2017-04",
+        "end": "2019-10",
+        "employment_type": "Full-time"
+      }
+    ]
+  }
+]

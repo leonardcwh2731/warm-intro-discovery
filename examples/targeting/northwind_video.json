@@ -1,0 +1,35 @@
+{
+  "_note": "Fictional example targeting. A video studio that sells to brands, so agencies are excluded. Example values only.",
+  "client": "Northwind Video",
+  "include_company_types": [],
+  "exclude_company_types": ["Agency"],
+  "passes": [
+    {
+      "name": "Marketing and brand leaders",
+      "seniorities": ["vp", "head", "c_suite"],
+      "departments": ["Marketing"],
+      "title_stems": ["marketing", "brand", "content", "creative"],
+      "exclude_title_words": ["operations", "finance", "assistant"],
+      "headcount_min": 100,
+      "headcount_max": 10000
+    },
+    {
+      "name": "Marketing directors",
+      "seniorities": ["director"],
+      "departments": ["Marketing"],
+      "title_stems": ["marketing", "brand", "content"],
+      "exclude_title_words": ["operations", "assistant"],
+      "headcount_min": 100,
+      "headcount_max": 10000
+    },
+    {
+      "name": "Content operations (last resort)",
+      "seniorities": ["vp", "head", "director"],
+      "departments": [],
+      "title_stems": ["content", "production"],
+      "exclude_title_words": [],
+      "headcount_min": 100,
+      "headcount_max": 10000
+    }
+  ]
+}

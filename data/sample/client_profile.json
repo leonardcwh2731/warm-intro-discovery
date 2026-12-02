@@ -1,0 +1,17 @@
+{
+  "name": "Northwind Video",
+  "target_industries": [
+    "Food & Beverage",
+    "Retail",
+    "Consumer Goods"
+  ],
+  "target_title_words": [
+    "marketing",
+    "brand",
+    "content",
+    "creative"
+  ],
+  "anti_icp_company_types": [
+    "Agency"
+  ]
+}

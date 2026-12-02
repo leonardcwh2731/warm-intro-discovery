@@ -1,0 +1,110 @@
+{
+  "t1": {
+    "referrer": {
+      "id": "ref_contact",
+      "full_name": "Diane Grant",
+      "company": "Harbor & Pine Studios",
+      "emails": [
+        "diane.grant@harborpine.example.com"
+      ]
+    },
+    "messages": [
+      {
+        "id": "m1",
+        "thread_id": "t1",
+        "sent_on": "2026-10-02",
+        "from": "owner@northwind.example.com",
+        "to": "diane.grant@harborpine.example.com",
+        "cc": "",
+        "subject": "Catching up",
+        "body": "Hi Diane, it has been a while. We just wrapped a series for a food brand and I thought of you."
+      },
+      {
+        "id": "m2",
+        "thread_id": "t1",
+        "sent_on": "2026-10-03",
+        "from": "diane.grant@harborpine.example.com",
+        "to": "owner@northwind.example.com",
+        "cc": "lauren.castaneda@harborpine.example.com, donald.gray@harborpine.example.com",
+        "subject": "Catching up",
+        "body": "Great to hear from you, Marcus! Looping in my colleague Lauren Castaneda, who runs brand partnerships and owns the budget for our spring launch. I've also copied Donald Gray, my executive assistant, who can find some time for the three of us next week."
+      },
+      {
+        "id": "m3",
+        "thread_id": "t1",
+        "sent_on": "2026-10-03",
+        "from": "owner@northwind.example.com",
+        "to": "diane.grant@harborpine.example.com",
+        "cc": "",
+        "subject": "Catching up",
+        "body": "Thank you, looking forward to it."
+      }
+    ]
+  },
+  "t2": {
+    "referrer": {
+      "id": "ref_b",
+      "full_name": "Melissa Avery",
+      "company": "Copperline Media",
+      "emails": [
+        "melissa.avery@copperline.example.com"
+      ]
+    },
+    "messages": [
+      {
+        "id": "m4",
+        "thread_id": "t2",
+        "sent_on": "2026-10-14",
+        "from": "melissa.avery@copperline.example.com",
+        "to": "owner@northwind.example.com",
+        "cc": "",
+        "subject": "Catching up",
+        "body": "You should talk to Damon Garcia at Orchard Lane Foods, damon.garcia@orchardlane.example.com. They are hiring a video partner for a new campaign."
+      }
+    ]
+  },
+  "t3": {
+    "referrer": {
+      "id": "ref_c",
+      "full_name": "Jamie Mcdonald",
+      "company": "Kestrel Outdoor",
+      "emails": [
+        "jamie.mcdonald@kestrel.example.com"
+      ]
+    },
+    "messages": [
+      {
+        "id": "m5",
+        "thread_id": "t3",
+        "sent_on": "2026-10-21",
+        "from": "jamie.mcdonald@kestrel.example.com",
+        "to": "owner@northwind.example.com",
+        "cc": "",
+        "subject": "Catching up",
+        "body": "Have you met Damon Garcia at Orchard Lane Foods? damon.garcia@orchardlane.example.com is planning their spring campaign and asked me for names."
+      }
+    ]
+  },
+  "t4": {
+    "referrer": {
+      "id": "ref_b",
+      "full_name": "Melissa Avery",
+      "company": "Copperline Media",
+      "emails": [
+        "melissa.avery@copperline.example.com"
+      ]
+    },
+    "messages": [
+      {
+        "id": "m6",
+        "thread_id": "t4",
+        "sent_on": "2026-11-02",
+        "from": "melissa.avery@copperline.example.com",
+        "to": "owner@northwind.example.com",
+        "cc": "",
+        "subject": "Catching up",
+        "body": "Congrats on the award. Hope the family is well."
+      }
+    ]
+  }
+}

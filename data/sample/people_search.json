@@ -1,0 +1,184 @@
+{
+  "companies": {
+    "https://network.example.com/company/harbor-pine-studios": {
+      "company_id": "co_1001",
+      "name": "Harbor & Pine Studios"
+    },
+    "https://network.example.com/company/copperline-media": {
+      "company_id": "co_1002",
+      "name": "Copperline Media"
+    }
+  },
+  "people": [
+    {
+      "profile_url": "https://network.example.com/in/ronald-villarreal-ca65",
+      "name": "Ronald Villarreal",
+      "current_title": "VP Brand Marketing",
+      "current_company": "Summit Beverage Co",
+      "company_type": "Brand",
+      "headcount": 1200,
+      "seniority": "vp",
+      "departments": [
+        "Marketing"
+      ],
+      "job_history": [
+        {
+          "company_id": "co_2006",
+          "start_year": 2023,
+          "start_month": 9
+        },
+        {
+          "company_id": "co_1001",
+          "start_year": 2019,
+          "start_month": 1,
+          "end_year": 2023,
+          "end_month": 8
+        }
+      ]
+    },
+    {
+      "profile_url": "https://network.example.com/in/marissa-mckee-0119",
+      "name": "Marissa Mckee",
+      "current_title": "VP, Content Operations",
+      "current_company": "Summit Beverage Co",
+      "company_type": "Brand",
+      "headcount": 1200,
+      "seniority": "vp",
+      "departments": [
+        "Marketing"
+      ],
+      "job_history": [
+        {
+          "company_id": "co_2006",
+          "start_year": 2022,
+          "start_month": 1
+        },
+        {
+          "company_id": "co_1001",
+          "start_year": 2020,
+          "start_month": 2,
+          "end_year": 2021,
+          "end_month": 12
+        }
+      ]
+    },
+    {
+      "profile_url": "https://network.example.com/in/andrea-jimenez-9d76",
+      "name": "Andrea Jimenez",
+      "current_title": "Head of Marketing",
+      "current_company": "Harbor & Pine Studios",
+      "company_type": "Studio",
+      "headcount": 180,
+      "seniority": "head",
+      "departments": [
+        "Marketing"
+      ],
+      "job_history": [
+        {
+          "company_id": "co_1001",
+          "start_year": 2024,
+          "start_month": 5
+        }
+      ]
+    },
+    {
+      "profile_url": "https://network.example.com/in/julie-davis-cc80",
+      "name": "Julie Davis",
+      "current_title": "Head of Brand Partnerships",
+      "current_company": "Northgate Grocers",
+      "company_type": "Brand",
+      "headcount": 5000,
+      "seniority": "head",
+      "departments": [],
+      "job_history": [
+        {
+          "company_id": "co_2008",
+          "start_year": 2022
+        },
+        {
+          "company_id": "co_1001",
+          "start_year": 2018,
+          "end_year": 2021
+        }
+      ]
+    },
+    {
+      "profile_url": "https://network.example.com/in/jeremy-hernandez-ab70",
+      "name": "Jeremy Hernandez",
+      "current_title": "Director of Marketing",
+      "current_company": "Pinecrest Home",
+      "company_type": "Brand",
+      "headcount": 700,
+      "seniority": "director",
+      "departments": [
+        "Marketing"
+      ],
+      "job_history": [
+        {
+          "company_id": "co_2007",
+          "start_year": 2019,
+          "start_month": 3
+        },
+        {
+          "company_id": "co_1001",
+          "start_year": 2015,
+          "start_month": 1,
+          "end_year": 2018,
+          "end_month": 12
+        }
+      ]
+    },
+    {
+      "profile_url": "https://network.example.com/in/maria-williams-355a",
+      "name": "Maria Williams",
+      "current_title": "Marketing Intern",
+      "current_company": "Meadowbrook Retail",
+      "company_type": "Brand",
+      "headcount": 900,
+      "seniority": "intern",
+      "departments": [
+        "Marketing"
+      ],
+      "job_history": [
+        {
+          "company_id": "co_2004",
+          "start_year": 2026,
+          "start_month": 6
+        },
+        {
+          "company_id": "co_1001",
+          "start_year": 2025,
+          "start_month": 6,
+          "end_year": 2025,
+          "end_month": 8
+        }
+      ]
+    },
+    {
+      "profile_url": "https://network.example.com/in/jennifer-young-d0a2",
+      "name": "Jennifer Young",
+      "current_title": "Brand Director",
+      "current_company": "Willowmere Snacks",
+      "company_type": "Brand",
+      "headcount": 400,
+      "seniority": "director",
+      "departments": [
+        "Marketing"
+      ],
+      "job_history": [
+        {
+          "company_id": "co_2009",
+          "start_year": 2020,
+          "start_month": 1
+        },
+        {
+          "company_id": "co_1002",
+          "start_year": 2017,
+          "start_month": 4,
+          "end_year": 2019,
+          "end_month": 10
+        }
+      ]
+    }
+  ]
+}
