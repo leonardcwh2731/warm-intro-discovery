@@ -2,7 +2,7 @@
 
 > Part of Relationship Digest, a system I built and run in production for B2B creative agencies. See the [hub repo](https://github.com/leonardcwh2731/relationship-digest).
 >
-> **Status: an experiment that did not work.** Finding who can introduce you (the Prospeo-powered playbooks below) was tested with clients and dropped. We stopped the feature. What we learned is in [Results in production](#results-in-production).
+> **Status: an experiment that did not work.** Finding who can introduce you (the Prospeo-powered playbooks below) was tested with clients and dropped. The Prospeo ex-colleague search ran with clients for one to two weeks before we switched it off, and we stopped the whole feature. What we learned is in [Results in production](#results-in-production).
 
 ## The problem
 
@@ -67,7 +67,7 @@ it a large penalty that keeps it out of the picks.
 
 **This was one of two experiments that did not work** (the other is the [relationship cleaning game](https://github.com/leonardcwh2731/relationship-cleaning-game)).
 
-The playbooks worked technically: they found people who had worked with, recommended, or engaged with a contact, and showed where each suggestion came from. The problem was how agencies actually win referrals:
+The Prospeo ex-colleague search ran with clients for one to two weeks before it was switched off. The playbooks worked technically: they found people who had worked with, recommended, or engaged with a contact, and showed where each suggestion came from. The problem was how agencies actually win referrals:
 
 - **Agencies don't ask for introductions this way.** Asking a contact to introduce you to someone at another company is a big favour, and our suggestions gave the founder a name, not a natural reason to ask.
 - **It takes a long time.** An introduction request can sit for weeks or months before anything happens, so the founder couldn't see whether the suggestion was worth it.
