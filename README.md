@@ -19,18 +19,18 @@ Cold outreach to a new account is weak. An introduction from someone the buyer a
 ```mermaid
 flowchart LR
     C[Contact + open slots] --> P{Playbook}
-    P -->|Ex-colleague| X[Prospeo /enrich-company + /search-person<br/>current employer, then past]
-    P -->|Recommendation| R[RapidAPI LinkedIn<br/>recommendations given + received]
-    P -->|Post engagement| E[RapidAPI LinkedIn<br/>commenters, 90 days / 10 posts]
-    X --> X2[Stage 1: Prospeo department filter<br/>Stage 2: no department, local title screen]
-    X2 --> O[Rank: proven overlap first,<br/>longer overlap first]
+    P -->|Ex-colleague| X["Prospeo<br/>/enrich-company +<br/>/search-person<br/>current employer,<br/>then past"]
+    P -->|Recommendation| R["RapidAPI LinkedIn<br/>recommendations<br/>given + received"]
+    P -->|Post engagement| E["RapidAPI LinkedIn<br/>commenters, 90 days<br/>/ 10 posts"]
+    X --> X2["Stage 1: Prospeo<br/>department filter<br/>Stage 2: no<br/>department, local<br/>title screen"]
+    X2 --> O["Rank: proven overlap<br/>first,<br/>longer overlap first"]
     R --> K[Rank by tie strength]
     E --> K
-    O --> J[Shared judge:<br/>cheap rejects, relationship, ICP]
+    O --> J["Shared judge:<br/>cheap rejects,<br/>relationship, ICP"]
     K --> J
-    J --> S[Fill blank slots only<br/>pick.playbook = provenance]
+    J --> S["Fill blank slots<br/>only<br/>pick.playbook =<br/>provenance"]
     S --> DB[(SQLite)]
-    M[Email threads] --> F[Pre-filter] --> L[Claude Sonnet lists referrals]
+    M[Email threads] --> F[Pre-filter] --> L["Claude Sonnet lists<br/>referrals"]
     L --> V[Code proves each one<br/>against the mail]
     V --> DB
 ```

@@ -3,36 +3,36 @@
 ```mermaid
 flowchart TD
     subgraph Inputs
-        CT[Contact profile + saved slots]
-        CP[Client profile: ICP + anti-ICP]
-        TG[Targeting config: ordered search passes]
+        CT["Contact profile +<br/>saved slots"]
+        CP["Client profile: ICP<br/>+ anti-ICP"]
+        TG["Targeting config:<br/>ordered search<br/>passes"]
         TH[Email threads]
     end
 
-    subgraph Playbooks["playbooks.py: one run = one playbook"]
-        EX[Ex-colleague: Prospeo<br/>employer_order -> /enrich-company<br/>-> /search-person per pass]
-        RC[Recommendation: RapidAPI LinkedIn<br/>given + received]
-        PE[Post engagement: RapidAPI LinkedIn<br/>own posts, last 90 days, newest 10]
+    subgraph Playbooks["playbooks.py: one<br/>run = one playbook"]
+        EX["Ex-colleague:<br/>Prospeo<br/>employer_order -><br/>/enrich-company<br/>-> /search-person<br/>per pass"]
+        RC["Recommendation:<br/>RapidAPI LinkedIn<br/>given + received"]
+        PE["Post engagement:<br/>RapidAPI LinkedIn<br/>own posts, last 90<br/>days, newest 10"]
     end
 
-    subgraph Judge["judging.py: shared by all playbooks"]
-        CR[cheap_reject<br/>same company / no page / not a seat / anti-ICP]
-        CL[classify_relationship<br/>employment tie beats source; source -> path2]
-        IC[score_icp<br/>fit ranks up, miss ranks down]
+    subgraph Judge["judging.py: shared<br/>by all playbooks"]
+        CR["cheap_reject<br/>same company / no<br/>page / not a seat /<br/>anti-ICP"]
+        CL["classify_relationship<br/>employment tie beats<br/>source; source -><br/>path2"]
+        IC["score_icp<br/>fit ranks up, miss<br/>ranks down"]
     end
 
     CT --> EX & RC & PE
     TG --> EX
-    EX -->|ranked by proven overlap| CR
-    RC -->|ranked by tie strength| CR
-    PE -->|ranked by tie strength| CR
+    EX -->|"ranked by proven<br/>overlap"| CR
+    RC -->|"ranked by tie<br/>strength"| CR
+    PE -->|"ranked by tie<br/>strength"| CR
     CR --> CL --> IC --> SL[slots.fill_slots<br/>blank slots only]
     CP --> CR & IC
     SL --> ST[(store.py SQLite<br/>intro_slots)]
 
-    TH --> WA[worth_asking<br/>cheap pre-filter] --> LLM[Claude Sonnet: list referrals] --> VA[validate<br/>verbatim quote, sender, name, address,<br/>logistics screen, internal vs external]
+    TH --> WA[worth_asking<br/>cheap pre-filter] --> LLM["Claude Sonnet: list<br/>referrals"] --> VA["validate<br/>verbatim quote,<br/>sender, name,<br/>address,<br/>logistics screen,<br/>internal vs external"]
     VA --> LG[(store.py SQLite<br/>referral ledger)]
-    LG --> CNT[referral_count: distinct referred people<br/>referred_by: credit goes to the referee]
+    LG --> CNT["referral_count:<br/>distinct referred<br/>people<br/>referred_by: credit<br/>goes to the referee"]
 ```
 
 ## Data flow
