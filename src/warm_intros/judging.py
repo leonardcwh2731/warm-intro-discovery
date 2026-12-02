@@ -145,8 +145,8 @@ def classify_relationship(
 def score_icp(cand: Profile, client: ClientProfile) -> IcpScore:
     """Score fit with the client's ICP. A miss ranks down; it never removes the candidate.
 
-    Production asks a per-client ICP verdict (Claude Sonnet plus deterministic rules) for an
-    ICP tier 1-3; the bonuses per tier are the production values. This stand-in maps
+    Production reuses the per-client ICP rules from the tiering step (rules in code, no model)
+    for an ICP tier 1-3; the bonuses per tier are the production values. This stand-in maps
     industry + role to tiers so the demo runs offline: both -> 1, role only -> 2,
     industry only -> 3 (an illustrative mapping, not the production rule).
     """

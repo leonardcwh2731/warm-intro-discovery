@@ -45,7 +45,7 @@ slots are still open.
 **Decision.** Referral extraction uses an LLM to read the thread, then `validate()` checks
 every item against the mail: verbatim quote in the cited message, sender is the referrer,
 name and address present in the mail, not logistics-only. Internal vs external is decided by
-domain in code, not by the model.
+work domain or company name in code, not by the model.
 
 **Why.** Models paraphrase quotes, invent addresses and label an assistant as an opportunity.
 Each of those would create a wrong contact and a wrong win count.

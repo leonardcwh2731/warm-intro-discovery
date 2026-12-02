@@ -18,13 +18,14 @@ referring the same person count once.
 ## 2026-10-23 — Referral discovery from email threads
 Introductions made inside threads were being lost. A model now lists referrals from the
 referrer's own messages, and code accepts a name, address or quote only if it appears in the
-mail. Internal vs external is decided by email domain in code.
+mail. Internal vs external is decided in code, by work domain or company name.
 
 ## 2026-08-20 — Current employer first, then two-stage search
 The ex-colleague playbook only searched past employers, which skipped the biggest door most
 contacts have. It now tries the current employer first. A people-search department filter
 also treated "no department" as a mismatch and silently dropped strong candidates, so each
-pass now re-asks without it and screens titles locally.
+pass now re-asks without it and screens titles locally. People whose dates prove an overlap now
+rank first, longer overlaps before shorter.
 
 ## 2026-08-19 — One button per playbook, provenance on every pick
 A single combined search could not say which method found a suggestion. It was split into
@@ -34,7 +35,7 @@ their name on each pick. All three share one judge.
 ## 2026-08-19 — Claim only proven overlaps
 Notes said "worked with" whenever two people shared an employer. Overlap is now computed on
 the exact company id with dated windows; unproven overlaps keep the candidate with softer
-wording, and proven, longer overlaps rank first.
+wording.
 
 ## 2026-08-13 — Profile in batches and stop early
 Profiling every commenter on a busy post cost one call each while only two slots exist.

@@ -9,7 +9,7 @@ who was referred; then code proves each item against the mail before anything is
 * an address is kept only if it appears in the mail; a job title or company only if
   its text appears in the mail;
 * the person's surname must appear in the mail;
-* internal vs external is decided in code, from the email domain;
+* internal vs external is decided in code, from the email domain or company name;
 * people brought in only for logistics (assistants, schedulers) are not referrals.
 """
 

@@ -58,6 +58,11 @@ flowchart LR
 
 More detail: [docs/architecture.md](docs/architecture.md).
 
+**Where this repo simplifies production.** The fit score here maps industry and role words to
+three tiers so the demo runs offline; production reuses the per-client ICP rules from the
+tiering step. A company type the client does not want is a hard reject here; production gives
+it a large penalty that keeps it out of the picks.
+
 ## Results in production
 
 **This was one of two experiments that did not work** (the other is the [relationship cleaning game](https://github.com/leonardcwh2731/relationship-cleaning-game)).
@@ -120,7 +125,7 @@ Referrals counted: 2 distinct people
   Damon Garcia  <- referred by Melissa Avery on 2026-10-14 (external); Jamie Mcdonald on 2026-10-21 (external)
 ```
 
-The demo and tests use mock adapters that read fixture JSON. Real adapters live in `src/warm_intros/adapters/` (`prospeo.py`, `rapidapi_linkedin.py`, `anthropic_claude.py`) and read keys from the env names in `.env.example`; tests drive them through injected transports, never the network. Prospeo bills per match (no charge on a no-match or a repeated search); RapidAPI bills per call.
+The demo and tests use mock adapters that read fixture JSON. Real adapters live in `src/warm_intros/adapters/` (`prospeo.py`, `rapidapi_linkedin.py`, `anthropic_claude.py`) and read keys from the env names in `.env.example`; tests drive them through injected transports, never the network. Prospeo charges a credit for a company match or a page of people found (nothing on a no-match, and a repeat search within 30 days is free); RapidAPI bills per call.
 
 ## Design decisions
 
@@ -136,4 +141,4 @@ The demo and tests use mock adapters that read fixture JSON. Real adapters live 
 
 ## Stack
 
-Python 3.9+ · Prospeo (people search) · RapidAPI LinkedIn data (profiles, recommendations, posts, comments) · Anthropic Claude Sonnet (referral extraction; ICP verdicts in production) · SQLite · Protocol-based adapters with mocks · Faker · pytest · ruff.
+Python 3.9+ · Prospeo (people search) · RapidAPI LinkedIn data (profiles, recommendations, posts, comments) · Anthropic Claude Sonnet (referral extraction; production ICP verdicts are per-client rules in code, not a model) · SQLite · Protocol-based adapters with mocks · Faker · pytest · ruff.
