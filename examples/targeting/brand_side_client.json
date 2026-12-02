@@ -1,35 +1,32 @@
 {
-  "_note": "Fictional example targeting. A video studio that sells to brands, so agencies are excluded. Example values only.",
-  "client": "Northwind Video",
+  "_note": "Fictional archetype: a creative agency that sells to brands, so agency-type companies are excluded. Uses the people-search provider's own enumerations.",
+  "client": "Brand-side agency client",
   "include_company_types": [],
-  "exclude_company_types": ["Agency"],
+  "exclude_company_types": ["Agency", "Professional Services"],
   "passes": [
     {
       "name": "Marketing and brand leaders",
-      "seniorities": ["vp", "head", "c_suite"],
+      "seniorities": ["C-Suite", "Vice President", "Head"],
       "departments": ["Marketing"],
       "title_stems": ["marketing", "brand", "content", "creative"],
       "exclude_title_words": ["operations", "finance", "assistant"],
-      "headcount_min": 100,
-      "headcount_max": 10000
+      "headcount_ranges": ["101-200", "201-500", "501-1000", "1001-2000", "2001-5000", "5001-10000"]
     },
     {
       "name": "Marketing directors",
-      "seniorities": ["director"],
+      "seniorities": ["Director"],
       "departments": ["Marketing"],
       "title_stems": ["marketing", "brand", "content"],
       "exclude_title_words": ["operations", "assistant"],
-      "headcount_min": 100,
-      "headcount_max": 10000
+      "headcount_ranges": ["101-200", "201-500", "501-1000", "1001-2000", "2001-5000", "5001-10000"]
     },
     {
       "name": "Content operations (last resort)",
-      "seniorities": ["vp", "head", "director"],
+      "seniorities": ["Vice President", "Head", "Director"],
       "departments": [],
       "title_stems": ["content", "production"],
       "exclude_title_words": [],
-      "headcount_min": 100,
-      "headcount_max": 10000
+      "headcount_ranges": []
     }
   ]
 }

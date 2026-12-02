@@ -4,7 +4,7 @@
     "name": "Diane Grant",
     "headline": "Senior Producer",
     "industry": "Media Production",
-    "company_type": "Studio",
+    "company_type": "Media/Publisher",
     "positions": [
       {
         "company": "Harbor & Pine Studios",
@@ -51,14 +51,17 @@
         "end": "2015-12",
         "employment_type": "Full-time"
       }
-    ]
+    ],
+    "city": "Greater Portland Area",
+    "state": "Oregon",
+    "country": "United States"
   },
   {
     "profile_url": "https://network.example.com/in/christopher-hardin-d6be",
     "name": "Christopher Hardin",
     "headline": "Brand Director",
     "industry": "Food & Beverage",
-    "company_type": "Brand",
+    "company_type": "Food & Beverage",
     "positions": [
       {
         "company": "Orchard Lane Foods",
@@ -85,7 +88,7 @@
     "name": "Patrick Cooper",
     "headline": "Head of Post-Production",
     "industry": "Media Production",
-    "company_type": "Studio",
+    "company_type": "Media/Publisher",
     "positions": [
       {
         "company": "Harbor & Pine Studios",
@@ -103,7 +106,7 @@
     "name": "Alisha Bradford",
     "headline": "Freelance Brand Consultant",
     "industry": "Retail",
-    "company_type": "Brand",
+    "company_type": "Retail",
     "positions": [
       {
         "company": "Kestrel Outdoor",
@@ -121,7 +124,7 @@
     "name": "Melanie Hampton",
     "headline": "Marketing Manager",
     "industry": "Retail",
-    "company_type": "Brand",
+    "company_type": "Retail",
     "positions": [
       {
         "company": "Kestrel Outdoor",
@@ -166,7 +169,7 @@
     "name": "Connie Willis",
     "headline": "Head of Content",
     "industry": "Retail",
-    "company_type": "Brand",
+    "company_type": "Retail",
     "positions": [
       {
         "company": "Meadowbrook Retail",
@@ -184,7 +187,7 @@
     "name": "Bradley George",
     "headline": "Operations Analyst",
     "industry": "Logistics",
-    "company_type": "Brand",
+    "company_type": "Logistics",
     "positions": [
       {
         "company": "Ridgeview Logistics",
@@ -220,7 +223,7 @@
     "name": "Laura Thompson",
     "headline": "Brand Manager",
     "industry": "Retail",
-    "company_type": "Brand",
+    "company_type": "Retail",
     "positions": [
       {
         "company": "Meadowbrook Retail",
@@ -238,7 +241,7 @@
     "name": "Christina Shaffer",
     "headline": "Marketing Director",
     "industry": "Food & Beverage",
-    "company_type": "Brand",
+    "company_type": "Food & Beverage",
     "positions": [
       {
         "company": "Summit Beverage Co",
@@ -256,7 +259,7 @@
     "name": "Diana Stewart",
     "headline": "Brand Lead",
     "industry": "Retail",
-    "company_type": "Brand",
+    "company_type": "Retail",
     "positions": [
       {
         "company": "Pinecrest Home",
@@ -274,7 +277,7 @@
     "name": "Ronald Villarreal",
     "headline": "VP Brand Marketing",
     "industry": "Food & Beverage",
-    "company_type": "Brand",
+    "company_type": "Food & Beverage",
     "positions": [
       {
         "company": "Summit Beverage Co",
@@ -301,7 +304,7 @@
     "name": "Marissa Mckee",
     "headline": "VP, Content Operations",
     "industry": "Food & Beverage",
-    "company_type": "Brand",
+    "company_type": "Food & Beverage",
     "positions": [
       {
         "company": "Summit Beverage Co",
@@ -328,7 +331,7 @@
     "name": "Andrea Jimenez",
     "headline": "Head of Marketing",
     "industry": "Media Production",
-    "company_type": "Studio",
+    "company_type": "Media/Publisher",
     "positions": [
       {
         "company": "Harbor & Pine Studios",
@@ -346,7 +349,7 @@
     "name": "Julie Davis",
     "headline": "Head of Brand Partnerships",
     "industry": "Retail",
-    "company_type": "Brand",
+    "company_type": "Retail",
     "positions": [
       {
         "company": "Northgate Grocers",
@@ -373,7 +376,7 @@
     "name": "Jeremy Hernandez",
     "headline": "Director of Marketing",
     "industry": "Retail",
-    "company_type": "Brand",
+    "company_type": "Retail",
     "positions": [
       {
         "company": "Pinecrest Home",
@@ -400,7 +403,7 @@
     "name": "Maria Williams",
     "headline": "Marketing Intern",
     "industry": "Retail",
-    "company_type": "Brand",
+    "company_type": "Retail",
     "positions": [
       {
         "company": "Meadowbrook Retail",
@@ -427,7 +430,7 @@
     "name": "Jennifer Young",
     "headline": "Brand Director",
     "industry": "Food & Beverage",
-    "company_type": "Brand",
+    "company_type": "Food & Beverage",
     "positions": [
       {
         "company": "Willowmere Snacks",

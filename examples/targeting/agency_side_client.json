@@ -1,26 +1,24 @@
 {
-  "_note": "Fictional example targeting. An events producer that sells to agencies, so nothing is excluded by company type. Example values only.",
-  "client": "Lumen Events",
-  "include_company_types": ["Agency", "Studio"],
+  "_note": "Fictional archetype: a production company that sells to agencies, so agencies are the target. Uses the people-search provider's own enumerations.",
+  "client": "Agency-side production client",
+  "include_company_types": ["Agency", "Media/Publisher"],
   "exclude_company_types": [],
   "passes": [
     {
       "name": "Account and client-service leads",
-      "seniorities": ["vp", "director", "head"],
-      "departments": ["Client Services", "Sales"],
+      "seniorities": ["Vice President", "Director", "Head"],
+      "departments": ["Sales"],
       "title_stems": ["account", "client", "partnerships"],
       "exclude_title_words": ["assistant"],
-      "headcount_min": 0,
-      "headcount_max": 0
+      "headcount_ranges": []
     },
     {
       "name": "Producers at small shops",
-      "seniorities": ["director", "manager", "founder"],
-      "departments": ["Production"],
+      "seniorities": ["Founder/Owner", "Director", "Manager"],
+      "departments": [],
       "title_stems": ["producer", "production"],
       "exclude_title_words": ["intern"],
-      "headcount_min": 1,
-      "headcount_max": 50
+      "headcount_ranges": ["1-10", "11-20", "21-50"]
     }
   ]
 }

@@ -1,5 +1,7 @@
 """End-to-end demo on synthetic fixtures. No API keys needed.
 
+Uses the mock Prospeo, RapidAPI LinkedIn and Claude adapters (fixture JSON).
+
 1. Run each playbook on its own, against empty slots, and show the picks + provenance.
 2. Show slots stacking: one playbook fills slot 1, a second fills only the blank slot 2.
 3. Read four email threads and turn proven referrals into a ledger.
@@ -35,7 +37,7 @@ def make_context() -> Context:
         profiles=MockProfileSource(DATA, meter),
         people=MockPeopleSearch(DATA, meter),
         client=ClientProfile.from_dict(load("client_profile.json")),
-        targeting=Targeting.load(ROOT / "examples" / "targeting" / "northwind_video.json"),
+        targeting=Targeting.load(ROOT / "examples" / "targeting" / "brand_side_client.json"),
         today=date.fromisoformat(load("meta.json")["as_of"]),
         meter=meter,
     )
@@ -57,6 +59,7 @@ def show_report(rep) -> None:
     rejected = ", ".join(f"{k} {v}" for k, v in sorted(rep.rejected.items())) or "none"
     print(f"  seen {rep.candidates_seen} candidate(s); rejected: {rejected}")
     if rep.employer_used:
+        print(f"  location filter: {rep.location}")
         print(f"  employers searched: {'; '.join(rep.employer_used)}")
         print(f"  passes run: {'; '.join(rep.passes_run)}; "
               f"recovered by title screen: {rep.title_screened}")
@@ -69,7 +72,7 @@ def main() -> None:
     contact_url = load("meta.json")["contact_url"]
     contact = make_context().profiles.get_profile(contact_url)
     print(f"Contact: {contact.name}, {contact.current.title} at {contact.current.company}")
-    print("Client:  Northwind Video (sells video to brands; agencies are anti-ICP)\n")
+    print("Client:  brand-side agency client, a fictional archetype (agencies are anti-ICP)\n")
 
     print("=" * 78)
     print("1. Each playbook on its own (empty slots)")

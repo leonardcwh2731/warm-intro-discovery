@@ -36,7 +36,7 @@ def ctx() -> Context:
         profiles=MockProfileSource(DATA, meter),
         people=MockPeopleSearch(DATA, meter),
         client=ClientProfile.from_dict(load("client_profile.json")),
-        targeting=Targeting.load(ROOT / "examples" / "targeting" / "northwind_video.json"),
+        targeting=Targeting.load(ROOT / "examples" / "targeting" / "brand_side_client.json"),
         today=date.fromisoformat(load("meta.json")["as_of"]),
         meter=meter,
     )
@@ -58,7 +58,7 @@ def client_profile() -> ClientProfile:
 
 
 def person(name: str, *positions: Position, industry: str = "Retail",
-           company_type: str = "Brand") -> Profile:
+           company_type: str = "Retail") -> Profile:
     return Profile(profile_url=f"https://network.example.com/in/{name.lower()}", name=name,
                    industry=industry, company_type=company_type, positions=list(positions))
 

@@ -15,9 +15,10 @@
       "name": "Ronald Villarreal",
       "current_title": "VP Brand Marketing",
       "current_company": "Summit Beverage Co",
-      "company_type": "Brand",
-      "headcount": 1200,
-      "seniority": "vp",
+      "company_type": "Food & Beverage",
+      "headcount_range": "1001-2000",
+      "location": "Portland, Oregon, United States",
+      "seniority": "Vice President",
       "departments": [
         "Marketing"
       ],
@@ -41,9 +42,10 @@
       "name": "Marissa Mckee",
       "current_title": "VP, Content Operations",
       "current_company": "Summit Beverage Co",
-      "company_type": "Brand",
-      "headcount": 1200,
-      "seniority": "vp",
+      "company_type": "Food & Beverage",
+      "headcount_range": "1001-2000",
+      "location": "Portland, Oregon, United States",
+      "seniority": "Vice President",
       "departments": [
         "Marketing"
       ],
@@ -67,9 +69,10 @@
       "name": "Andrea Jimenez",
       "current_title": "Head of Marketing",
       "current_company": "Harbor & Pine Studios",
-      "company_type": "Studio",
-      "headcount": 180,
-      "seniority": "head",
+      "company_type": "Media/Publisher",
+      "headcount_range": "101-200",
+      "location": "Portland, Oregon, United States",
+      "seniority": "Head",
       "departments": [
         "Marketing"
       ],
@@ -86,9 +89,10 @@
       "name": "Julie Davis",
       "current_title": "Head of Brand Partnerships",
       "current_company": "Northgate Grocers",
-      "company_type": "Brand",
-      "headcount": 5000,
-      "seniority": "head",
+      "company_type": "Retail",
+      "headcount_range": "2001-5000",
+      "location": "Portland, Oregon, United States",
+      "seniority": "Head",
       "departments": [],
       "job_history": [
         {
@@ -107,9 +111,10 @@
       "name": "Jeremy Hernandez",
       "current_title": "Director of Marketing",
       "current_company": "Pinecrest Home",
-      "company_type": "Brand",
-      "headcount": 700,
-      "seniority": "director",
+      "company_type": "Retail",
+      "headcount_range": "501-1000",
+      "location": "Portland, Oregon, United States",
+      "seniority": "Director",
       "departments": [
         "Marketing"
       ],
@@ -133,9 +138,10 @@
       "name": "Maria Williams",
       "current_title": "Marketing Intern",
       "current_company": "Meadowbrook Retail",
-      "company_type": "Brand",
-      "headcount": 900,
-      "seniority": "intern",
+      "company_type": "Retail",
+      "headcount_range": "501-1000",
+      "location": "Portland, Oregon, United States",
+      "seniority": "Intern",
       "departments": [
         "Marketing"
       ],
@@ -159,9 +165,10 @@
       "name": "Jennifer Young",
       "current_title": "Brand Director",
       "current_company": "Willowmere Snacks",
-      "company_type": "Brand",
-      "headcount": 400,
-      "seniority": "director",
+      "company_type": "Food & Beverage",
+      "headcount_range": "201-500",
+      "location": "Portland, Oregon, United States",
+      "seniority": "Director",
       "departments": [
         "Marketing"
       ],
@@ -180,5 +187,11 @@
         }
       ]
     }
-  ]
+  ],
+  "location_suggestions": {
+    "Greater Portland Area": [
+      "Portsmouth, New Hampshire, United States",
+      "Portland, Oregon, United States"
+    ]
+  }
 }

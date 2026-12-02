@@ -27,20 +27,33 @@ fake = Faker("en_US")
 Faker.seed(SEED)
 
 COMPANIES = {
-    "harbor": ("co_1001", "Harbor & Pine Studios", "Media Production", "Studio", 180),
-    "copper": ("co_1002", "Copperline Media", "Media Production", "Studio", 90),
+    "harbor": ("co_1001", "Harbor & Pine Studios", "Media Production", "Media/Publisher", 180),
+    "copper": ("co_1002", "Copperline Media", "Media Production", "Media/Publisher", 90),
     "salt": ("co_1003", "Saltmarsh Creative", "Advertising", "Agency", 40),
-    "orchard": ("co_2001", "Orchard Lane Foods", "Food & Beverage", "Brand", 2400),
-    "kestrel": ("co_2002", "Kestrel Outdoor", "Retail", "Brand", 650),
+    "orchard": ("co_2001", "Orchard Lane Foods", "Food & Beverage", "Food & Beverage", 2400),
+    "kestrel": ("co_2002", "Kestrel Outdoor", "Retail", "Retail", 650),
     "lattice": ("co_2003", "Lattice Agency", "Advertising", "Agency", 120),
-    "meadow": ("co_2004", "Meadowbrook Retail", "Retail", "Brand", 900),
-    "ridge": ("co_2005", "Ridgeview Logistics", "Logistics", "Brand", 300),
-    "summit": ("co_2006", "Summit Beverage Co", "Food & Beverage", "Brand", 1200),
-    "pinecrest": ("co_2007", "Pinecrest Home", "Retail", "Brand", 700),
-    "northgate": ("co_2008", "Northgate Grocers", "Retail", "Brand", 5000),
-    "willow": ("co_2009", "Willowmere Snacks", "Food & Beverage", "Brand", 400),
+    "meadow": ("co_2004", "Meadowbrook Retail", "Retail", "Retail", 900),
+    "ridge": ("co_2005", "Ridgeview Logistics", "Logistics", "Logistics", 300),
+    "summit": ("co_2006", "Summit Beverage Co", "Food & Beverage", "Food & Beverage", 1200),
+    "pinecrest": ("co_2007", "Pinecrest Home", "Retail", "Retail", 700),
+    "northgate": ("co_2008", "Northgate Grocers", "Retail", "Retail", 5000),
+    "willow": ("co_2009", "Willowmere Snacks", "Food & Beverage", "Food & Beverage", 400),
 }
 NETWORK = "https://network.example.com"
+BUCKETS = ((10, "1-10"), (20, "11-20"), (50, "21-50"), (100, "51-100"), (200, "101-200"),
+           (500, "201-500"), (1000, "501-1000"), (2000, "1001-2000"), (5000, "2001-5000"),
+           (10000, "5001-10000"))
+CONTACT_CITY = "Greater Portland Area"
+PEOPLE_LOCATION = "Portland, Oregon, United States"
+
+
+def bucket(staff: int) -> str:
+    """Staff count -> the people-search headcount bucket."""
+    for top, label in BUCKETS:
+        if staff <= top:
+            return label
+    return "10000+"
 
 
 def page(key: str) -> str:
@@ -105,6 +118,7 @@ def main() -> None:
         pos("bluefern", "Coordinator", "2014-10", "2015-12", with_page=False,
             company_name="Blue Fern Agency"),
     ])
+    contact.update(city=CONTACT_CITY, state="Oregon", country="United States")
     profiles = [contact]
 
     def add(name: str, now_key: str, positions: List[Dict[str, str]]) -> Dict[str, Any]:
@@ -156,45 +170,49 @@ def main() -> None:
         a = add(name, now_key, positions)
         _, cname, _, ctype, staff = COMPANIES[now_key]
         people.append({"profile_url": a["profile_url"], "name": name, "current_title": title,
-                       "current_company": cname, "company_type": ctype, "headcount": staff,
+                       "current_company": cname, "company_type": ctype,
+                       "headcount_range": bucket(staff), "location": PEOPLE_LOCATION,
                        "seniority": seniority, "departments": depts, "job_history": history})
 
-    hit(n[12], "summit", "VP Brand Marketing", "vp", ["Marketing"],
+    hit(n[12], "summit", "VP Brand Marketing", "Vice President", ["Marketing"],
         [stint("summit", 2023, 9), stint("harbor", 2019, 1, 2023, 8)],
         [pos("summit", "VP Brand Marketing", "2023-09"),
          pos("harbor", "Marketing Lead", "2019-01", "2023-08")])
-    hit(n[13], "summit", "VP, Content Operations", "vp", ["Marketing"],
+    hit(n[13], "summit", "VP, Content Operations", "Vice President", ["Marketing"],
         [stint("summit", 2022, 1), stint("harbor", 2020, 2, 2021, 12)],
         [pos("summit", "VP, Content Operations", "2022-01"),
          pos("harbor", "Content Manager", "2020-02", "2021-12")])
-    hit(n[14], "harbor", "Head of Marketing", "head", ["Marketing"],
+    hit(n[14], "harbor", "Head of Marketing", "Head", ["Marketing"],
         [stint("harbor", 2024, 5)],
         [pos("harbor", "Head of Marketing", "2024-05")])
-    hit(n[15], "northgate", "Head of Brand Partnerships", "head", [],
+    hit(n[15], "northgate", "Head of Brand Partnerships", "Head", [],
         [stint("northgate", 2022), stint("harbor", 2018, 0, 2021, 0)],
         [pos("northgate", "Head of Brand Partnerships", "2022"),
          pos("harbor", "Partnerships Manager", "2018", "2021")])
-    hit(n[16], "pinecrest", "Director of Marketing", "director", ["Marketing"],
+    hit(n[16], "pinecrest", "Director of Marketing", "Director", ["Marketing"],
         [stint("pinecrest", 2019, 3), stint("harbor", 2015, 1, 2018, 12)],
         [pos("pinecrest", "Director of Marketing", "2019-03"),
          pos("harbor", "Marketing Coordinator", "2015-01", "2018-12")])
-    hit(n[17], "meadow", "Marketing Intern", "intern", ["Marketing"],
+    hit(n[17], "meadow", "Marketing Intern", "Intern", ["Marketing"],
         [stint("meadow", 2026, 6), stint("harbor", 2025, 6, 2025, 8)],
         [pos("meadow", "Marketing Intern", "2026-06", emp="Internship"),
          pos("harbor", "Intern", "2025-06", "2025-08", emp="Internship")])
-    hit(n[18], "willow", "Brand Director", "director", ["Marketing"],
+    hit(n[18], "willow", "Brand Director", "Director", ["Marketing"],
         [stint("willow", 2020, 1), stint("copper", 2017, 4, 2019, 10)],
         [pos("willow", "Brand Director", "2020-01"),
          pos("copper", "Producer", "2017-04", "2019-10")])
 
     search = {"companies": {page(k): {"company_id": COMPANIES[k][0], "name": COMPANIES[k][1]}
                             for k in ("harbor", "copper")},
-              "people": people}
+              "people": people,
+              # Fuzzy suggestions: the first one shares no place word and must be refused.
+              "location_suggestions": {CONTACT_CITY: ["Portsmouth, New Hampshire, United States",
+                                                      PEOPLE_LOCATION]}}
 
     # Client and referral threads.
     client_name = n[19]
     client = {"name": client_name, "email": "owner@northwind.example.com",
-              "company": "Northwind Video"}
+              "company": "Brand-side agency client (fictional)"}
 
     def email_of(name: str, dom: str) -> str:
         return f"{name.split()[0].lower()}.{name.split()[-1].lower()}@{dom}.example.com"
@@ -272,7 +290,7 @@ def main() -> None:
              "evidence": f"Have you met {prospect} at Orchard Lane Foods?"}]},
     }
 
-    client_profile = {"name": "Northwind Video",
+    client_profile = {"name": "Brand-side agency client (fictional archetype)",
                       "target_industries": ["Food & Beverage", "Retail", "Consumer Goods"],
                       "target_title_words": ["marketing", "brand", "content", "creative"],
                       "anti_icp_company_types": ["Agency"]}
