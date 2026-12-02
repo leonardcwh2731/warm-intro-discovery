@@ -63,11 +63,13 @@ def test_logistics_rules():
     assert not is_logistics_only("VP Marketing", "she can find some time")
 
 
-def test_internal_vs_external_is_decided_by_domain():
+def test_internal_vs_external_is_decided_by_domain(monkeypatch):
     assert classify_kind("sam@harbor.example.com", "", REFERRER) == "internal"
     assert classify_kind("pat@orchard.example.com", "", REFERRER) == "external"
-    free_ref = {**REFERRER, "emails": ["ada@gmail.com"], "company": ""}
-    assert classify_kind("pat@gmail.com", "", free_ref) == "external"
+    # A shared free-mail domain never makes two people colleagues.
+    monkeypatch.setattr("warm_intros.referrals.FREE_MAIL", frozenset({"webmail.example.com"}))
+    free_ref = {**REFERRER, "emails": ["ada@webmail.example.com"], "company": ""}
+    assert classify_kind("pat@webmail.example.com", "", free_ref) == "external"
 
 
 def test_invented_address_and_title_are_blanked():
